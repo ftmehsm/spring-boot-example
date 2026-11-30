@@ -20,25 +20,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class AuthController {
 
-    private final AuthenticationManager authenticationManager;
-    private final JwtUtil jwtUtil;
     private final AuthService authService;
 
     @PostMapping("/login")
     public ResponseEntity<String> authenticate(
             @RequestBody AuthenticationRequests request) {
 
-        Authentication authentication =
-                authenticationManager.authenticate(
-                        new UsernamePasswordAuthenticationToken(
-                                request.getEmail(),
-                                request.getPassword()
-                        )
-                );
+         String token = authService.login(request);
 
-        UserDetails user = (UserDetails) authentication.getPrincipal();
-
-        return ResponseEntity.ok(jwtUtil.generateToken(user));
+        return ResponseEntity.ok(token);
     }
 
     @PostMapping("/register")
