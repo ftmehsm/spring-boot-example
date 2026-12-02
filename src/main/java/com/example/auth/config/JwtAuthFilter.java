@@ -21,7 +21,7 @@ import static org.springframework.http.HttpHeaders.AUTHORIZATION;
 
 
 //وظیفه آن این است که درخواست ورودی را بررسی کند، JWT را از Header استخراج کند و در صورت معتبر بودن، کاربر را در Spring Security احراز هویت کند.
-@Component
+//@Component
 @RequiredArgsConstructor
 public class JwtAuthFilter extends OncePerRequestFilter {
 

@@ -1,50 +1,79 @@
 package com.example.auth.services;
 
 
-import com.example.auth.dto.AuthenticationRequests;
-import com.example.auth.entities.AppUser;
-import com.example.auth.repository.UserRepository;
+import com.example.auth.dto.LoginResponse;
+import com.example.auth.dto.UserRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @RequiredArgsConstructor
 @Service
 public class AuthService {
-    private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
-    private final AuthenticationManager authenticationManager;
-    private final JwtUtil jwtUtil;
+    private final KeycloakAdminClient keycloakAdminClient;
 
-    public String login(AuthenticationRequests request){
-        Authentication authentication =
-                authenticationManager.authenticate(
-                        new UsernamePasswordAuthenticationToken(
-                                request.getEmail(),
-                                request.getPassword()
-                        )
-                );
+    // تست اتصال به Keycloak
+    public String testKeycloakConnection() {
 
-        UserDetails user = (UserDetails) authentication.getPrincipal();
-        return jwtUtil.generateToken(user);
+        String token = keycloakAdminClient.getAdminAccessToken();
+
+        return token;
     }
 
-    public void register(AuthenticationRequests request) {
+    // تست ساخت کاربر در Keycloak
+    public void createUser(UserRequest newUser) {
 
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException("Email already exists");
+        String email = newUser.getEmail();
+        String password = newUser.getPassword();
+
+        if (keycloakAdminClient.userExistsByEmail(email)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Email already exists"
+            );
         }
-
-        AppUser appUser = com.example.auth.entities.AppUser.builder()
-                .email(request.getEmail())
-                .password(passwordEncoder.encode(request.getPassword()))
-                .role("ROLE_USER")
-                .build();
-
-        userRepository.save(appUser);
+        keycloakAdminClient.createUser(email,password);
     }
+
+    public LoginResponse loginUser(UserRequest user){
+        String email = user.getEmail();
+        String password = user.getPassword();
+        return keycloakAdminClient.login(email,password);
+    }
+
+    public void logout(String refreshToken) {
+        keycloakAdminClient.logout(refreshToken);
+    }
+
+    public LoginResponse refreshToken(String refreshToken) {
+        return keycloakAdminClient.refreshToken(refreshToken);
+    }
+//    public String login(AuthenticationRequests request){
+//        Authentication authentication =
+//                authenticationManager.authenticate(
+//                        new UsernamePasswordAuthenticationToken(
+//                                request.getEmail(),
+//                                request.getPassword()
+//                        )
+//                );
+//
+//        UserDetails user = (UserDetails) authentication.getPrincipal();
+//        return jwtUtil.generateToken(user);
+//    }
+//
+//    public void register(AuthenticationRequests request) {
+//
+//        if (userRepository.existsByEmail(request.getEmail())) {
+//            throw new IllegalArgumentException("Email already exists");
+//        }
+//
+//        AppUser appUser = com.example.auth.entities.AppUser.builder()
+//                .email(request.getEmail())
+//                .password(passwordEncoder.encode(request.getPassword()))
+//                .role("ROLE_USER")
+//                .build();
+//
+//        userRepository.save(appUser);
+//    }
 }
