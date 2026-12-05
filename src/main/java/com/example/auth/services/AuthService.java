@@ -1,6 +1,7 @@
 package com.example.auth.services;
 
 
+import com.example.auth.client.KeycloakAdminClient;
 import com.example.auth.dto.LoginResponse;
 import com.example.auth.dto.UserRequest;
 import lombok.RequiredArgsConstructor;

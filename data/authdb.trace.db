@@ -1,0 +1,161 @@
+2026-12-05 11:12:45.751308+03:30 database: flush
+org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:515)
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1500)
+	at org.h2.mvstore.FileStore.lambda$storeIt$2(FileStore.java:1436)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run$$$capture(FutureTask.java:317)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java)
+	at --- Async.Stack.Trace --- (captured by IntelliJ IDEA debugger)
+	at java.base/java.util.concurrent.FutureTask.<init>(FutureTask.java:151)
+	at java.base/java.util.concurrent.AbstractExecutorService.newTaskFor(AbstractExecutorService.java:98)
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:122)
+	at org.h2.mvstore.FileStore.submitOrRun(FileStore.java:1444)
+	at org.h2.mvstore.FileStore.storeIt(FileStore.java:1435)
+	at org.h2.mvstore.MVStore.storeNow(MVStore.java:983)
+	at org.h2.mvstore.MVStore.store(MVStore.java:950)
+	at org.h2.mvstore.MVStore.tryCommit(MVStore.java:885)
+	at org.h2.mvstore.MVStore.tryCommit(MVStore.java:878)
+	at org.h2.mvstore.FileStore.writeInBackground(FileStore.java:1904)
+	at org.h2.mvstore.FileStore$BackgroundWriterThread.run(FileStore.java:2318)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 23 more
+Caused by: org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	... 18 more
+Caused by: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10}
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1466)
+	... 16 more
+2026-12-05 11:12:53.123509+03:30 database: flush
+org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.unlockAndCheckPanicCondition(MVStore.java:505)
+	at org.h2.mvstore.MVStore.commit(MVStore.java:923)
+	at org.h2.mvstore.MVStore.commit(MVStore.java:911)
+	at org.h2.mvstore.tx.TransactionStore.close(TransactionStore.java:444)
+	at org.h2.mvstore.db.Store.close(Store.java:354)
+	at org.h2.engine.Database.closeOpenFilesAndUnlock(Database.java:1312)
+	at org.h2.engine.Database.closeImpl(Database.java:1274)
+	at org.h2.engine.Database.close(Database.java:1193)
+	at org.h2.engine.Database.onShutdown(Database.java:1178)
+	at org.h2.engine.OnExitDatabaseCloser.onShutdown(OnExitDatabaseCloser.java:85)
+	at org.h2.engine.OnExitDatabaseCloser.run(OnExitDatabaseCloser.java:114)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 15 more
+Caused by: org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:515)
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1500)
+	at org.h2.mvstore.FileStore.lambda$storeIt$2(FileStore.java:1436)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run$$$capture(FutureTask.java:317)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java)
+	at --- Async.Stack.Trace --- (captured by IntelliJ IDEA debugger)
+	at java.base/java.util.concurrent.FutureTask.<init>(FutureTask.java:151)
+	at java.base/java.util.concurrent.AbstractExecutorService.newTaskFor(AbstractExecutorService.java:98)
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:122)
+	at org.h2.mvstore.FileStore.submitOrRun(FileStore.java:1444)
+	at org.h2.mvstore.FileStore.storeIt(FileStore.java:1435)
+	at org.h2.mvstore.MVStore.storeNow(MVStore.java:983)
+	at org.h2.mvstore.MVStore.store(MVStore.java:950)
+	at org.h2.mvstore.MVStore.tryCommit(MVStore.java:885)
+	at org.h2.mvstore.MVStore.tryCommit(MVStore.java:878)
+	at org.h2.mvstore.FileStore.writeInBackground(FileStore.java:1904)
+	at org.h2.mvstore.FileStore$BackgroundWriterThread.run(FileStore.java:2318)
+	Suppressed: org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.get(DbException.java:212)
+		at org.h2.message.DbException.convert(DbException.java:407)
+		at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+		at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+		at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+		... 18 more
+	Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+		... 23 more
+	Caused by: [CIRCULAR REFERENCE: org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]]
+Caused by: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10}
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1466)
+	... 16 more
+2026-12-05 11:12:53.128495+03:30 database: close
+org.h2.message.DbException: IO Exception: "Closing" [90028-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.mvstore.db.Store.close(Store.java:358)
+	at org.h2.engine.Database.closeOpenFilesAndUnlock(Database.java:1312)
+	at org.h2.engine.Database.closeImpl(Database.java:1274)
+	at org.h2.engine.Database.close(Database.java:1193)
+	at org.h2.engine.Database.onShutdown(Database.java:1178)
+	at org.h2.engine.OnExitDatabaseCloser.onShutdown(OnExitDatabaseCloser.java:85)
+	at org.h2.engine.OnExitDatabaseCloser.run(OnExitDatabaseCloser.java:114)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: IO Exception: "Closing" [90028-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 8 more
+Caused by: org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:515)
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1500)
+	at org.h2.mvstore.FileStore.lambda$storeIt$2(FileStore.java:1436)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run$$$capture(FutureTask.java:317)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java)
+	at --- Async.Stack.Trace --- (captured by IntelliJ IDEA debugger)
+	at java.base/java.util.concurrent.FutureTask.<init>(FutureTask.java:151)
+	at java.base/java.util.concurrent.AbstractExecutorService.newTaskFor(AbstractExecutorService.java:98)
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:122)
+	at org.h2.mvstore.FileStore.submitOrRun(FileStore.java:1444)
+	at org.h2.mvstore.FileStore.storeIt(FileStore.java:1435)
+	at org.h2.mvstore.MVStore.storeNow(MVStore.java:983)
+	at org.h2.mvstore.MVStore.store(MVStore.java:950)
+	at org.h2.mvstore.MVStore.tryCommit(MVStore.java:885)
+	at org.h2.mvstore.MVStore.tryCommit(MVStore.java:878)
+	at org.h2.mvstore.FileStore.writeInBackground(FileStore.java:1904)
+	at org.h2.mvstore.FileStore$BackgroundWriterThread.run(FileStore.java:2318)
+	Suppressed: org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.get(DbException.java:212)
+		at org.h2.message.DbException.convert(DbException.java:407)
+		at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+		at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+		at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+		... 18 more
+	Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+		... 23 more
+	Caused by: [CIRCULAR REFERENCE: org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]]
+	Suppressed: org.h2.message.DbException: General error: "org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.get(DbException.java:212)
+		at org.h2.message.DbException.convert(DbException.java:407)
+		at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+		at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+		at org.h2.mvstore.MVStore.unlockAndCheckPanicCondition(MVStore.java:505)
+		at org.h2.mvstore.MVStore.commit(MVStore.java:923)
+		at org.h2.mvstore.MVStore.commit(MVStore.java:911)
+		at org.h2.mvstore.tx.TransactionStore.close(TransactionStore.java:444)
+		at org.h2.mvstore.db.Store.close(Store.java:354)
+		at org.h2.engine.Database.closeOpenFilesAndUnlock(Database.java:1312)
+		at org.h2.engine.Database.closeImpl(Database.java:1274)
+		at org.h2.engine.Database.close(Database.java:1193)
+		at org.h2.engine.Database.onShutdown(Database.java:1178)
+		at org.h2.engine.OnExitDatabaseCloser.onShutdown(OnExitDatabaseCloser.java:85)
+		at org.h2.engine.OnExitDatabaseCloser.run(OnExitDatabaseCloser.java:114)
+	Caused by: org.h2.jdbc.JdbcSQLNonTransientException: General error: "org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]" [50000-252]
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+		at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+		... 15 more
+	Caused by: [CIRCULAR REFERENCE: org.h2.mvstore.MVStoreException: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10} [2.5.252/3]]
+Caused by: java.lang.AssertionError: 322 (322) {321=chunk:141,block:5,len:1,pages:5,livePages:4,max:f70,liveMax:d70,map:8a,next:6,root:50400002d8d0,time:192c5ee1,unusedAtVersion:141,version:141,toc:d5c,occupancy:10}
+	at org.h2.mvstore.FileStore.serializeAndStore(FileStore.java:1466)
+	... 16 more

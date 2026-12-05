@@ -1,7 +1,5 @@
-package com.example.auth.config;
+package com.example.auth.security;
 
-import com.example.auth.security.CookieBearerTokenResolver;
-import com.example.auth.security.KeycloakRoleConverter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

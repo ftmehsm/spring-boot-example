@@ -1,8 +1,7 @@
 
-package com.example.auth.services;
+package com.example.auth.client;
 
 import com.example.auth.dto.LoginResponse;
-import com.example.auth.entities.AppUser;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
@@ -16,8 +15,6 @@ import java.util.Map;
 
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.web.client.RestClientResponseException;
-
-import java.util.ArrayList;
 
 @Component
 public class KeycloakAdminClient {

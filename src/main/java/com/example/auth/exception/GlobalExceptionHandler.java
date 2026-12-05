@@ -65,17 +65,17 @@ public class GlobalExceptionHandler {
                 .body(response);
     }
 
-//    @ExceptionHandler(RestClientException.class)
-//    public ResponseEntity<ErrorResponse> handleKeycloakException(
-//            RestClientException ex) {
-//
-//        ErrorResponse error = new ErrorResponse(
-//                HttpStatus.SERVICE_UNAVAILABLE.value(),
-//                "Authentication service is temporarily unavailable"
-//        );
-//
-//        return ResponseEntity
-//                .status(HttpStatus.SERVICE_UNAVAILABLE)
-//                .body(error);
-//    }
+    @ExceptionHandler(RestClientException.class)
+    public ResponseEntity<ErrorResponse> handleKeycloakException(
+            RestClientException ex) {
+
+        ErrorResponse error = new ErrorResponse(
+                HttpStatus.SERVICE_UNAVAILABLE.value(),
+                "Authentication service is temporarily unavailable"
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(error);
+    }
 }
